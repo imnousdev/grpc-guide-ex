@@ -1,0 +1,14 @@
+// 루트는 서브프로젝트만 묶습니다.
+// - server-client : Client ↔ Server (4패턴 + UI)
+// - server-server/micro-srv-a · micro-srv-b : Server ↔ Server
+
+plugins {
+    id 'org.springframework.boot' version '3.3.5' apply false
+    id 'io.spring.dependency-management' version '1.1.6' apply false
+    id 'com.google.protobuf' version '0.9.4' apply false
+}
+
+ext {
+    grpcVersion = '1.68.1'
+    protobufVersion = '3.25.5'
+}
