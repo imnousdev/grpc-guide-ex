@@ -1,0 +1,5 @@
+rootProject.name = 'grpc-guide-ex'
+
+include 'server-client'
+include 'server-server:micro-srv-a'
+include 'server-server:micro-srv-b'

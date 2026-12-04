@@ -1,0 +1,15 @@
+# micro-srv-B — MarketFeed gRPC 서버만 기동 (HTTP 없음)
+
+spring:
+  application:
+    name: micro-srv-b
+  main:
+    web-application-type: none
+
+grpc:
+  server:
+    port: 9092
+
+logging:
+  level:
+    nous.dev.grpcex.srvb: INFO

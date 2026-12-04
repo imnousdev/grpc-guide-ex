@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+// market_feed.proto
+// Server ↔ Server · Server Streaming
+// micro-srv-B 구현 / micro-srv-A 구독 (동일 계약을 양쪽 모듈에 둡니다)
+
+option java_multiple_files = true;
+option java_package = "nous.dev.grpcex.interop.proto";
+option java_outer_classname = "MarketProto";
+
+package market;
+
+service MarketFeedService {
+
+  // Server Streaming: 요청 1 → 응답 N (returns 쪽 stream)
+  rpc StreamPrices (PriceStreamRequest) returns (stream PriceTick);
+}
+
+message PriceStreamRequest {
+  string symbol = 1;
+  int32 count = 2;
+}
+
+message PriceTick {
+  int32 seq = 1;
+  string symbol = 2;
+  double price = 3;
+  int64 timestamp = 4;
+  string served_by = 5;
+}

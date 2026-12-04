@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+// market_feed.proto (micro-srv-A 복사본 — B와 내용 동일)
+// A는 Stub(클라이언트), B는 ImplBase(서버)를 생성합니다.
+
+option java_multiple_files = true;
+option java_package = "nous.dev.grpcex.interop.proto";
+option java_outer_classname = "MarketProto";
+
+package market;
+
+service MarketFeedService {
+
+  // Server Streaming: 요청 1 → 응답 N
+  rpc StreamPrices (PriceStreamRequest) returns (stream PriceTick);
+}
+
+message PriceStreamRequest {
+  string symbol = 1;
+  int32 count = 2;
+}
+
+message PriceTick {
+  int32 seq = 1;
+  string symbol = 2;
+  double price = 3;
+  int64 timestamp = 4;
+  string served_by = 5;
+}

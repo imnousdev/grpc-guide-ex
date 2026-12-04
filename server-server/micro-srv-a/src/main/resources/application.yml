@@ -1,0 +1,23 @@
+# micro-srv-A
+# - HTTP 8081 : StreamPrices 재실행 API
+# - gRPC client : B(localhost:9092) MarketFeedService
+
+spring:
+  application:
+    name: micro-srv-a
+
+server:
+  port: 8081
+
+grpc:
+  server:
+    port: 9091
+  client:
+    # @GrpcClient("market-feed") 와 키 일치
+    market-feed:
+      address: static://localhost:9092
+      negotiationType: plaintext # 로컬 plaintext. 운영은 TLS 권장
+
+logging:
+  level:
+    nous.dev.grpcex.srva: INFO
