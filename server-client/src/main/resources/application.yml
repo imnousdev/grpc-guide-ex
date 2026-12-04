@@ -1,0 +1,26 @@
+# server-client
+# - HTTP 8080 : UI REST/SSE/WS
+# - gRPC 9090 : TransactionService
+# - gRPC client : 동일 프로세스 9090 호출 (UI → TransactionGrpcClients → Service)
+
+spring:
+  application:
+    name: grpc-guide-ex
+  mvc:
+    async:
+      request-timeout: 60000
+
+server:
+  port: 8080
+
+grpc:
+  server:
+    port: 9090
+  client:
+    transaction-service:
+      address: static://localhost:9090
+      negotiationType: plaintext # 로컬 plaintext. 운영은 TLS 권장
+
+logging:
+  level:
+    nous.dev.grpcex: INFO
