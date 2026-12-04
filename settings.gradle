@@ -1,0 +1,3 @@
+rootProject.name = 'grpc-guide-ex'
+
+include 'server-client'
